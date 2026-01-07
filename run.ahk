@@ -115,16 +115,16 @@ global ChromeIndex := 1
 }
 
 #HotIf WinActive("ahk_exe chrome.exe")
-LAlt & 1::^1
-LAlt & 2::^2
-LAlt & 3::^3
-LAlt & 4::^4
-LAlt & 5::^5
-LAlt & 6::^6
-LAlt & 7::^7
-LAlt & 8::^8
-LAlt & 9::^9
-LAlt & 0::^0
+<!1::^1
+<!2::^2
+<!3::^3
+<!4::^4
+<!5::^5
+<!6::^6
+<!7::^7
+<!8::^8
+<!9::^9
+<!0::^0
 #HotIf
 
 !j:: {
