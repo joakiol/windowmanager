@@ -114,6 +114,19 @@ global ChromeIndex := 1
 	Run("C:\Program Files\Google\Chrome\Application\chrome.exe")
 }
 
+global PPIndex := 1
+#p:: {
+	if WinExist("ahk_exe POWERPNT.exe") {
+		global PPIndex
+		PPIndex := FocusWindowByIndex("ahk_exe POWERPNT.exe", PPIndex, 0)
+	} else {
+	Run("C:\Program Files\Microsoft Office\root\Office16\POWERPNT.exe")
+	}
+}
+#+p:: {
+	Run("C:\Program Files\Microsoft Office\root\Office16\POWERPNT.exe")
+}
+
 #HotIf WinActive("ahk_exe chrome.exe")
 <!1::^1
 <!2::^2
