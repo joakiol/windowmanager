@@ -45,6 +45,19 @@ global mID := 0
 		mID := 0
 }
 
+global iID := 0
+#+i:: {
+	global iID
+	iID := WinGetID("A")
+}
+#i:: {
+	global iID
+	if WinExist("ahk_id " iID)
+		WinActivate(iID)
+	else
+		iID := 0
+}
+
 global TeamsIndex := 1
 #t:: {
 	if WinExist("ahk_exe ms-teams.exe") {
@@ -105,7 +118,7 @@ global ChromeIndex := 1
 #c:: {
 	if WinExist("ahk_exe chrome.exe") {
 		global ChromeIndex
-		ChromeIndex := FocusWindowByIndex("ahk_exe chrome.exe", ChromeIndex, 0)
+		ChromeIndex := FocusWindowByIndex("ahk_exe chrome.exe", ChromeIndex, iID)
 	} else {
 	Run("C:\Program Files\Google\Chrome\Application\chrome.exe")
 	}
@@ -143,16 +156,20 @@ global PPIndex := 1
 !j:: {
 	if WinActive("ahk_exe Code.exe") {
 		Send("{Down}")
-	} else {
+	} else if WinActive("ahk_exe chrome.exe") {
 		Send("{WheelDown 1}")
+	} else if WinActive("ahk_exe ms-teams.exe") {
+		Send("{Down}")
 	}
 }
 
 !k:: {
 	if WinActive("ahk_exe Code.exe") {
 		Send("{Up}")
-	} else {
+	} else if WinActive("ahk_exe chrome.exe") {
 		Send("{WheelUp 1}")
+	} else if WinActive("ahk_exe ms-teams.exe") {
+		Send("{Up}")
 	}
 }
 
@@ -167,6 +184,8 @@ global PPIndex := 1
 !e:: {
 	if WinActive("ahk_exe Code.exe") {
 		Send("^+e")
+	} else if WinActive("ahk_exe ms-teams.exe") {
+		Send("^3")
 	}
 }
 
